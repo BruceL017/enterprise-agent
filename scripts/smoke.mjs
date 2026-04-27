@@ -1,7 +1,10 @@
 const API_BASE = process.env.API_BASE ?? "http://localhost:3001";
+const authHeaders = process.env.AGENT_API_TOKEN ? { authorization: `Bearer ${process.env.AGENT_API_TOKEN}` } : {};
 
 async function api(path, init) {
-  const headers = init?.body ? { "content-type": "application/json", ...(init?.headers ?? {}) } : { ...(init?.headers ?? {}) };
+  const headers = init?.body
+    ? { "content-type": "application/json", ...authHeaders, ...(init?.headers ?? {}) }
+    : { ...authHeaders, ...(init?.headers ?? {}) };
   const response = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers

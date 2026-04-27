@@ -6,7 +6,7 @@ This flow verifies a fresh clone in mock mode. It does not require real provider
 
 - Docker Desktop or Docker Engine with Docker Compose
 - Node.js 20+
-- Python 3.11+ only if you want to run local Runtime unit tests with `npm run test:python`
+- Python 3.11-3.13 only if you want to run local Runtime unit tests with `npm run test:python`
 
 ## 5-10 Minute Verification
 
