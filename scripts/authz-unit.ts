@@ -2,6 +2,7 @@ import { hasRole, requiredRoleFor, resolveAuthContext } from "../apps/api/src/au
 import { decideToolPolicy } from "../apps/api/src/policy.js";
 import { redactSecrets } from "../apps/api/src/redaction.js";
 import { findTool } from "../apps/api/src/toolRegistry.js";
+import { readFileSync } from "node:fs";
 
 function assert(condition: unknown, message: string) {
   if (!condition) throw new Error(message);
@@ -57,5 +58,8 @@ assert(
     JSON.stringify({ note: "use [redacted]", nested: { token: "[redacted]" } }),
   "secret redaction should cover secret-like strings and keys"
 );
+
+const smokeScript = readFileSync(new URL("./smoke.mjs", import.meta.url), "utf8");
+assert(smokeScript.includes("AGENT_API_TOKEN"), "smoke script should send AGENT_API_TOKEN when RBAC is enabled");
 
 console.log("Authz unit test passed");

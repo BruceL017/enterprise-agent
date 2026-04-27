@@ -74,7 +74,7 @@ If a real secret was committed to Git history, rotate it and rewrite history or 
 
 - Docker and Docker Compose
 - Node.js 20+
-- Python 3.11+ is required only for local Runtime tests; Docker runs the Runtime for the normal quickstart.
+- Python 3.11-3.13 is required only for local Runtime tests; Docker runs the Runtime on Python 3.12 for the normal quickstart.
 
 ## Quickstart
 
@@ -112,7 +112,7 @@ npm run release:check
 Set up local Python tests only when you want to run the full test suite outside Docker:
 
 ```bash
-python3.11 -m venv .venv  # or any Python 3.11+ interpreter
+python3.11 -m venv .venv  # or another Python 3.11-3.13 interpreter
 .venv/bin/pip install -r services/agent/requirements.txt
 npm run test
 npm run test:api
