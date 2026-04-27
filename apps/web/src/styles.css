@@ -1,0 +1,325 @@
+:root {
+  color: #172026;
+  background: #f6f8fb;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: #155eef;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #e5eaf2;
+  color: #172026;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 28px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #d8dee8;
+  padding-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: #5b6575;
+  font-size: 13px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+.status {
+  background: #eef4ff;
+  color: #174ea6;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.authbar {
+  display: grid;
+  grid-template-columns: minmax(220px, auto) 220px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.metric {
+  background: white;
+  border: 1px solid #dde4ee;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.metric span {
+  color: #5b6575;
+  display: block;
+  font-size: 13px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 28px;
+  margin-top: 6px;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  background: white;
+  border: 1px solid #dde4ee;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #cfd7e3;
+  border-radius: 6px;
+  padding: 10px 12px;
+  background: white;
+}
+
+textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.tasklist,
+.detail,
+.panel,
+.ops,
+.raw,
+.error {
+  background: white;
+  border: 1px solid #dde4ee;
+  border-radius: 8px;
+}
+
+.tasklist,
+.detail {
+  padding: 16px;
+}
+
+.tasklist h2,
+.detail h2 {
+  margin-bottom: 12px;
+}
+
+.task {
+  width: 100%;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  background: transparent;
+  color: #172026;
+  border: 1px solid #dde4ee;
+  margin-bottom: 8px;
+}
+
+.task.active {
+  border-color: #155eef;
+  background: #eef4ff;
+}
+
+small {
+  color: #5b6575;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.controlGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.governanceGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.panel {
+  padding: 14px;
+}
+
+.panel h3,
+.ops h3 {
+  margin-bottom: 10px;
+}
+
+.row {
+  border-top: 1px solid #edf1f6;
+  padding: 10px 0;
+  display: grid;
+  gap: 4px;
+}
+
+.compact {
+  padding: 8px 0;
+}
+
+.subpanel {
+  border-top: 1px solid #edf1f6;
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.subpanel h4 {
+  margin: 0 0 8px;
+}
+
+.selectRow {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 4px;
+  background: transparent;
+  color: #172026;
+  border: 1px solid #dde4ee;
+  margin-top: 8px;
+}
+
+.selectRow.active {
+  border-color: #155eef;
+  background: #eef4ff;
+}
+
+.ops {
+  margin-top: 12px;
+  padding: 14px;
+}
+
+.oprow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid #edf1f6;
+  padding: 10px 0;
+}
+
+.oprow div {
+  display: flex;
+  gap: 8px;
+}
+
+.timelineStatus {
+  display: grid;
+  gap: 4px;
+  border-top: 1px solid #edf1f6;
+  padding: 10px 0;
+}
+
+.timeline {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.timelineItem {
+  display: grid;
+  gap: 3px;
+  border-left: 3px solid #155eef;
+  padding-left: 10px;
+}
+
+.raw {
+  margin-top: 12px;
+  padding: 14px;
+}
+
+pre {
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
+.error {
+  color: #9f1239;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 960px) {
+  .layout,
+  .metrics,
+  .panels,
+  .controlGrid,
+  .governanceGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .authbar {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+}

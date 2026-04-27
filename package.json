@@ -1,0 +1,33 @@
+{
+  "name": "enterprise-agent",
+  "version": "0.1.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Enterprise control-plane agent with memory, skills, policy, replay, and rollback.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "docker compose up --build",
+    "down": "docker compose down",
+    "logs": "docker compose logs -f",
+    "cli": "npm run dev --workspace @enterprise-agent/cli --",
+    "ops:backup": "node scripts/backup.mjs",
+    "ops:restore": "node scripts/restore.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:real-provider": "node scripts/real-provider-smoke.mjs",
+    "acceptance:workflows": "node scripts/workflow-acceptance.mjs",
+    "release:check": "node scripts/release-candidate-check.mjs",
+    "test": "npm run test:python && npm run test:api && npm run test:cli && npm run test:auth",
+    "test:agent": "PYTHONPATH=services/agent .venv/bin/pytest services/agent/tests -q",
+    "test:python": "npm run test:agent",
+    "test:api": "node scripts/api-contract.mjs",
+    "test:cli": "node scripts/cli-smoke.mjs",
+    "test:auth": "tsx scripts/authz-unit.ts",
+    "build": "npm run build --workspace @enterprise-agent/api && npm run build --workspace @enterprise-agent/web && npm run build --workspace @enterprise-agent/cli",
+    "typecheck": "npm run typecheck --workspace @enterprise-agent/api && npm run typecheck --workspace @enterprise-agent/web && npm run typecheck --workspace @enterprise-agent/cli"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
